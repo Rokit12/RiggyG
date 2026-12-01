@@ -10,7 +10,7 @@ class HomePageTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "Rigathi Gachagua")
         self.assertContains(resp, "Scrap the Housing Levy")
-        self.assertContains(resp, "Unofficial supporters’ page")
+        self.assertContains(resp, "independent supporters’ site")
         self.assertContains(resp, "gachagua.jpg")
 
     def test_build_site_writes_relative_static_files(self):
