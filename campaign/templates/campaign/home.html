@@ -1,0 +1,173 @@
+{% load static campaign_icons %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gachagua 2027 Supporters</title>
+<meta name="description" content="Unofficial supporters' page for Rigathi Gachagua's 2027 presidential bid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'campaign/css/site.css' %}">
+</head>
+<body>
+<div class="notice"><b>Supporters’ page, not the official campaign.</b> Made by supporters from public reporting. Not affiliated with Rigathi Gachagua, the DCP or the United Opposition.</div>
+<div class="flag" aria-hidden="true"></div>
+<nav><div class="wrap">
+<a class="brand" href="#top">Riggy G <span>2027</span></a>
+<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button>
+<div class="links" id="navlinks">
+<a class="l" href="#why">Why he’s running</a>
+<a class="l" href="#agenda">Agenda</a>
+<a class="l" href="#record">Record</a>
+<a class="l" href="#road">Road to August</a>
+<a class="l" href="#join">Get involved</a>
+</div>
+</div></nav>
+
+<header class="hero band" id="top">
+<div class="wrap grid">
+<div class="txt">
+<div class="head">
+<p class="kicker">Presidential aspirant · Kenya general election 2027</p>
+<h1>Rigathi Gachagua <span class="yr">2027</span></h1>
+</div>
+<div class="rest">
+<p class="lede">Former Deputy President and leader of the Democracy for the Citizens Party, running on a pledge to restore public services to the standard Kenya had under the late President Mwai Kibaki.</p>
+<div class="count" id="count" data-target="{{ election_iso }}">
+<div><b id="cd">{{ days_left }}</b><span>days</span></div>
+<div><b id="ch">–</b><span>hours</span></div>
+<div><b id="cm">–</b><span>minutes</span></div>
+<div><b id="cs">–</b><span>seconds</span></div>
+</div>
+<p class="when">To polling day, {{ election|date:"l j F Y" }}</p>
+<div class="cta">
+<a class="btn red" href="#agenda">Read the agenda</a>
+<a class="btn ghost" href="#join">Get involved</a>
+</div>
+</div>
+</div>
+<figure class="portrait">
+<div class="ph"><img src="{% static 'campaign/img/gachagua.jpg' %}" alt="Portrait of Rigathi Gachagua" width="800" height="800"></div>
+<figcaption><b>Rigathi Gachagua</b><span>For President 2027</span></figcaption>
+</figure>
+</div>
+</header>
+
+<section class="band" id="why">
+<div class="wrap why">
+<div>
+<h2>Why he’s running</h2>
+<p class="big">He says he wants to restore the Kenyan state to where Mwai Kibaki left it.</p>
+<p class="attr">Paraphrased from his campaign declaration in Nyeri, 14 September 2025.</p>
+</div>
+<div>
+<p>Gachagua declared his bid in September 2025 during a tour of Mt Kenya. He has framed it around restoring services that, in his view, have declined under the current government: free schooling, hospitals with medicine on the shelves, and payslips that are not eaten up by deductions.</p>
+<p>He has said he will not campaign on promises of roads, dams or power projects. Instead, he says, he will focus on social services and on how much ordinary households can afford.</p>
+<p>He is campaigning as part of the United Opposition, which has pledged to field a single presidential candidate against President William Ruto. He has said that if another opposition leader is chosen, he will back them.</p>
+</div>
+</div>
+</section>
+
+<section class="band agenda" id="agenda">
+<div class="wrap">
+<h2>The agenda, as he has stated it</h2>
+<p>Each point below sums up a pledge he has made in public.</p>
+<div class="pl">
+{% for p in pledges %}
+<article>{% pledge_icon p.icon %}<h3>{{ p.title }}</h3><p>{{ p.summary }}</p></article>
+{% empty %}
+<p>Pledges will be published soon.</p>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<section class="band" id="record">
+<div class="wrap rec">
+<div>
+<h2>The record</h2>
+<p>Gachagua was born in 1965 in Hiriga village, Mathira, Nyeri County. He studied political science and literature at the University of Nairobi. He then spent more than a decade in the provincial administration, serving as a district officer in Kakamega, Ng’arua and Laikipia, and later earned an advanced diploma in public administration from the Kenya School of Government.</p>
+<p>He worked as personal assistant to Uhuru Kenyatta from 2001 to 2006, ran his businesses for the next decade, and was elected MP for Mathira in 2017. In 2022 he became Deputy President on William Ruto’s ticket. Parliament impeached him in October 2024. Since then he has built the DCP into a national opposition party: it won the Ol Kalou by-election in July 2026 and says it will field candidates in all 47 counties.</p>
+</div>
+<ol class="tl" aria-label="Milestones">
+{% for m in milestones %}<li{% if m.highlight %} class="k"{% endif %}><time>{{ m.when }}</time><p>{{ m.text }}</p></li>
+{% endfor %}</ol>
+</div>
+</section>
+
+<section class="band road" id="road">
+<div class="wrap">
+<h2>The road to August 2027</h2>
+<p>The opposition parties have agreed to choose one presidential candidate. Gachagua is seeking that ticket and has proposed that it be named about five months before polling day. Other opposition leaders, including Kalonzo Musyoka, want the choice made earlier.</p>
+<div class="steps">
+{% for s in steps %}<div{% if s.current %} class="now"{% endif %}><b>{{ s.when }}</b><span>{{ s.text }}</span></div>
+{% endfor %}</div>
+<div class="note"><p><strong>The legal question.</strong> In June 2026 the High Court upheld his 2024 impeachment and awarded him Sh50 million for the violation of his right to a fair hearing. He is appealing. Kenyan law bars a person removed by impeachment from contesting future elections, so the outcome of his appeal will decide whether he can be on the ballot.</p></div>
+</div>
+</section>
+
+<section class="band" id="join">
+<div class="wrap">
+<h2>Get involved</h2>
+<div class="join">
+<article><b>1</b><h3>Register to vote</h3><p>Check or update your registration with the Independent Electoral and Boundaries Commission at <a href="https://www.iebc.or.ke">iebc.or.ke</a> or at your nearest IEBC office.</p></article>
+<article><b>2</b><h3>Follow the official channels</h3><p>For rally dates, statements and volunteer drives, follow his verified accounts, such as <a href="https://x.com/rigathi">@rigathi on X</a>, and the DCP’s own pages. This page does not collect sign-ups or donations.</p></article>
+<article><b>3</b><h3>Know the agenda</h3><p>Share the pledges above so people judge them on what he has actually said.</p></article>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="flag" aria-hidden="true"></div>
+<div class="fcta band">
+<div class="wrap fcta-in">
+<div>
+<p class="fk">The countdown is on</p>
+<p class="fbig"><span id="fd">{{ days_left }}</span> days to {{ election|date:"j F Y" }}</p>
+</div>
+<div class="cta" style="margin:0">
+<a class="btn red" href="https://www.iebc.or.ke">Check your voter registration</a>
+<a class="btn ghost" href="#top">Back to top</a>
+</div>
+</div>
+</div>
+<div class="fmain band">
+<div class="wrap fgrid">
+<div class="fbrand">
+<p class="fmark">Riggy G <span>2027</span></p>
+<p>Supporters of Rigathi Gachagua’s 2027 presidential bid: free education, hospitals with medicine, and a payslip that goes further.</p>
+</div>
+<div>
+<h4>Explore</h4>
+<ul>
+<li><a href="#why">Why he’s running</a></li>
+<li><a href="#agenda">The agenda</a></li>
+<li><a href="#record">The record</a></li>
+<li><a href="#road">Road to August</a></li>
+</ul>
+</div>
+<div>
+<h4>Take part</h4>
+<ul>
+<li><a href="https://www.iebc.or.ke">Register to vote (IEBC)</a></li>
+<li><a href="https://x.com/rigathi">Follow @rigathi on X</a></li>
+<li><a href="#join">Ways to get involved</a></li>
+</ul>
+</div>
+<div>
+<h4>Election day</h4>
+<p class="fdate">{{ election|date:"l" }}<br>{{ election|date:"j F Y" }}</p>
+<p>Kenya general election</p>
+</div>
+</div>
+</div>
+<div class="flegal band">
+<div class="wrap">
+<p><strong>Unofficial supporters’ page.</strong> Not run by, paid for or endorsed by Rigathi Gachagua, the Democracy for the Citizens Party or the United Opposition. Pledges are summarised from public statements. For official positions, follow his verified channels.</p>
+<p class="fsm">© {% now "Y" %} Riggy G 2027 supporters</p>
+</div>
+</div>
+</footer>
+<script src="{% static 'campaign/js/countdown.js' %}" defer></script>
+</body>
+</html>
